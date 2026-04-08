@@ -1,0 +1,76 @@
+{
+  "name": "@xiex11/instant-ui",
+  "version": "1.2.0",
+  "type": "module",
+  "main": "dist/index.umd.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "description": "A  React UI library for building modern web applications.",
+  "author": "ZiXuan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/nie-li-xie-zi/instant-ui_project"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "rollup -c ",
+    "preview": "vite preview",
+    "test": "jest --watchAll",
+    "test:nowatch": "jest",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:fix": "prettier --write --loglevel warn .",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "lint:strict": "eslint --max-warnings=5 .",
+    "lint:css": "stylelint \"src/**/*.{css,scss}\"",
+    "lint:css:fix": "stylelint \"src/**/*.{css,scss}\" --fix",
+    "commit": "cz",
+    "build-ts": "tsc  -p tsconfig.build.json",
+    "build-css": "sass src/styles/index.scss build/styles/index.css"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "@fortawesome/react-fontawesome": "^0.2.2",
+    "async-validator": "^4.2.5",
+    "axios": "^1.9.0",
+    "classnames": "^2.5.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "lodash": "^4.18.1",
+    "react-transition-group": "^4.4.5"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "husky": {},
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,cjs,mjs,vue}": "eslint --fix",
+    "*.{vue,css,scss,less,styl}": "stylelint --fix",
+    "*.{ts,tsx,js,jsx,cjs,mjs,vue,css,scss,less,styl,md,html}": "prettier --write"
+  },
+  "eslintConfig": {
+    "extends": [
+      "plugin:storybook/recommended"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "yalcSig": "d4bec855db3aff9fdc44e64d7d3b0310"
+}

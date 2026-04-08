@@ -1,0 +1,64 @@
+// react - router 使用 
+
+import { lazy, Suspense, ReactNode } from 'react'
+import { createBrowserRouter, RouteObject } from 'react-router-dom'
+import App from '../App'
+
+// 动态导入组件以支持代码分割
+const Tabs = lazy(() => import('../components/Tabs'))
+const Card = lazy(() => import('../components/Card'))
+const Modal = lazy(() => import('../components/Modal'))
+const Test =  lazy(()=> import('../pages/Test') )
+const VirtrulList = lazy(()=> import('../pages/VirtrulList'))
+import ImgsUpload from '../pages/imgsUpload'
+
+// 加载中组件
+const LoadingFallback = (): ReactNode => (
+  <div style={{ padding: '2rem', textAlign: 'center' }}>Loading...</div>
+)
+
+// 包装组件以添加加载状态
+const withSuspense = (Component: React.LazyExoticComponent<() => JSX.Element>): ReactNode => (
+  <Suspense fallback={<LoadingFallback />}>
+    <Component />
+  </Suspense>
+)
+
+// 定义路由配置
+const routes: RouteObject[] = [
+  {
+    path: '/',
+    element: <App />,
+    children: [
+        {
+            path: '/',
+            element:   withSuspense(ImgsUpload) 
+        },
+      {
+        path: '/tabs',
+        element: withSuspense(Tabs),
+      },
+      {
+        path: '/card',
+        element: withSuspense(Card),
+      },
+      {
+        path: '/modal',
+        element: withSuspense(Modal),
+      },
+      {
+        path:"Test",
+        element: withSuspense(Test)
+      },
+      {
+        path:"/VirtrulList",
+        element: withSuspense( VirtrulList)
+      }
+    ],
+  },
+]
+
+// 创建 router 实例
+const router = createBrowserRouter(routes)
+
+export default router

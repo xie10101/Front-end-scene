@@ -1,0 +1,42 @@
+.tabs {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: sans-serif;
+  margin-top: 20px;
+}
+
+.tabList {
+  display: flex;
+  background-color: #f1f1f1;
+  border-bottom: 1px solid #ccc;
+}
+
+.tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  font-size: 16px;
+  outline: none;
+  transition: background-color 0.3s;
+  border-right: 1px solid #ccc;
+}
+
+.tab:last-child {
+    border-right: none;
+}
+
+.tab:hover {
+  background-color: #ddd;
+}
+
+.tab.active {
+  background-color: #fff;
+  border-bottom: 2px solid blue;
+  font-weight: bold;
+}
+
+.tabPanel {
+  padding: 20px;
+}
