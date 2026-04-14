@@ -13,6 +13,7 @@ const navLinks: NavLink[] = [
   { path: '/modal', label: 'Modal' },
   {path:"/Test",label:"Test"},
   {path:"/VirtrulList",label:"VirtrulList"},
+  {path:"/fileLoad",label:"fileLoad"}
 ]
 
 function App(): JSX.Element {

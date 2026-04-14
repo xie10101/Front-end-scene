@@ -10,6 +10,8 @@ const Card = lazy(() => import('../components/Card'))
 const Modal = lazy(() => import('../components/Modal'))
 const Test =  lazy(()=> import('../pages/Test') )
 const VirtrulList = lazy(()=> import('../pages/VirtrulList'))
+
+const BigFile = lazy(()=>import("../pages/bigFile"))
 import ImgsUpload from '../pages/imgsUpload'
 
 // 加载中组件
@@ -53,6 +55,9 @@ const routes: RouteObject[] = [
       {
         path:"/VirtrulList",
         element: withSuspense( VirtrulList)
+      },{
+            path:"/fileLoad",
+            element: withSuspense(BigFile)
       }
     ],
   },
