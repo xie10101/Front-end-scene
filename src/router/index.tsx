@@ -11,9 +11,10 @@ const Modal = lazy(() => import('../components/Modal'))
 const Test =  lazy(()=> import('../pages/Test') )
 const VirtrulList = lazy(()=> import('../pages/VirtrulList'))
 
+
 const BigFile = lazy(()=>import("../pages/bigFile"))
 import ImgsUpload from '../pages/imgsUpload'
-
+import ImgPreview from '../pages/imgPreview'
 // 加载中组件
 const LoadingFallback = (): ReactNode => (
   <div style={{ padding: '2rem', textAlign: 'center' }}>Loading...</div>
@@ -58,6 +59,9 @@ const routes: RouteObject[] = [
       },{
             path:"/fileLoad",
             element: withSuspense(BigFile)
+      },{
+           path:"/ImgPreview",
+           element:<ImgPreview></ImgPreview>
       }
     ],
   },
