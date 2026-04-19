@@ -14,7 +14,9 @@ const navLinks: NavLink[] = [
   {path:"/Test",label:"Test"},
   {path:"/VirtrulList",label:"VirtrulList"},
   {path:"/fileLoad",label:"fileLoad"},
-  {path:"/ImgPreview",label:"imgpreview"}
+  {path:"/ImgPreview",label:"imgpreview"},
+  {path:"/CacheLog", label:"cachelog" },
+  {path:"/HookForm",label:"HookForm"}
 ]
 
 function App(): JSX.Element {

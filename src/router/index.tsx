@@ -10,11 +10,15 @@ const Card = lazy(() => import('../components/Card'))
 const Modal = lazy(() => import('../components/Modal'))
 const Test =  lazy(()=> import('../pages/Test') )
 const VirtrulList = lazy(()=> import('../pages/VirtrulList'))
-
-
+const CacheLog = lazy(()=> import('../pages/httpCache'))
 const BigFile = lazy(()=>import("../pages/bigFile"))
+/**
+ * 动态导入 HookForm 页面组件的懒加载函数
+ * 用于 React Router 的懒加载配置，实现代码分割和按需加载
+ */
+const HookForm = lazy(()=>import("../pages/HookForm"))
 import ImgsUpload from '../pages/imgsUpload'
-import ImgPreview from '../pages/imgPreview'
+import ImgPreview from '../pages/ImgPreview'
 // 加载中组件
 const LoadingFallback = (): ReactNode => (
   <div style={{ padding: '2rem', textAlign: 'center' }}>Loading...</div>
@@ -62,6 +66,12 @@ const routes: RouteObject[] = [
       },{
            path:"/ImgPreview",
            element:<ImgPreview></ImgPreview>
+      },{
+         path:"/CacheLog",
+         element:withSuspense(CacheLog)
+      },{
+        path:"/HookForm",
+        element:withSuspense(HookForm)  
       }
     ],
   },

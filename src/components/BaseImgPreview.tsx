@@ -9,7 +9,6 @@ interface ImageFile {
 }
 
 interface BaseImgPreviewProps {
-  children?: React.ReactNode;  // 子元素
   maxCount?: number;       // 最大图片数量
   maxSize?: number;        // 单个文件最大大小（MB）
   accept?: string;         // 接受的图片类型
@@ -104,21 +103,16 @@ const BaseImgPreview: React.FC<BaseImgPreviewProps> = ({
 
   // 拖拽处理
   const handleDragOver = (e: React.DragEvent) => {
-    console.log("元素移动")
     e.preventDefault();
     setIsDragging(true);
   };
 
   const handleDragLeave = (e: React.DragEvent) => {
-      console.log("拖离目标元素")
     e.preventDefault();
     setIsDragging(false);
-
   };
 
-  const handleDrop = (e: React.DragEvent) => { //  
-    console.log("元素被拖动时持续触发")
-    console.log(e.dataTransfer)
+  const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
     const files = Array.from(e.dataTransfer.files);
